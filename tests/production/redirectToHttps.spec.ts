@@ -8,11 +8,14 @@ test('responds to http but redirects to https', async ({
   request,
   baseURL,
 }) => {
-  const response = await request.get(baseURL.replace('https://', 'http://'), {
+  // PRODUCTION_URL may be set with or without a trailing slash; this adds it
+  const url = new URL(baseURL).href
+
+  const response = await request.get(url.replace('https://', 'http://'), {
     // makes it work like redirect: 'manual' https://developer.mozilla.org/en-US/docs/Web/API/fetch#redirect
     maxRedirects: 0,
   })
 
   expect(response.status()).toEqual(301)
-  expect(response.headers()['location']).toEqual(baseURL)
+  expect(response.headers()['location']).toEqual(url)
 })
