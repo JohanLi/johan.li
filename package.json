@@ -13,9 +13,8 @@
     "lint": "eslint",
     "prettier": "prettier --write src/ tests/ worker/",
     "build": "astro build",
-    "build:uncharted-waters-2": "sh scripts/build-uncharted-waters-2.sh",
     "preview": "sh scripts/upload-videos.sh --local && wrangler dev",
-    "deploy": "pnpm build && pnpm build:uncharted-waters-2 && sh scripts/upload-videos.sh --remote && wrangler deploy",
+    "deploy": "pnpm build && sh scripts/upload-videos.sh --remote && wrangler deploy",
     "test:e2e": "playwright test",
     "prepare": "husky"
   },

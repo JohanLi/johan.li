@@ -63,10 +63,11 @@ masters, goes in `raw/`. It's gitignored, so it isn't backed up by git either.
 
 ### Uncharted Waters 2
 
-`/uncharted-waters-2` is the build output of https://github.com/JohanLi/uncharted-waters-2.
-`scripts/build-uncharted-waters-2.sh` clones and builds it in `.cache/`, then copies the output into
-`dist/uncharted-waters-2`. It's only rebuilt when there are new commits. git-lfs needs to be installed,
-as that repository uses Git LFS for its assets.
+`/uncharted-waters-2`, and every path that starts with it, is a separate site:
+https://github.com/JohanLi/uncharted-waters-2. It's deployed from that repository as its own Worker, with
+the route `johan.li/uncharted-waters-2*`. A route takes precedence over this Worker's custom domain, so
+those requests never get here, and nothing in this repository builds or deploys it. Locally (`pnpm dev`
+and `pnpm preview`), those paths are a 404.
 
 ## Deployment
 

@@ -3,9 +3,13 @@
   "name": "johan-li",
   "compatibility_date": "2026-10-01",
   /*
-    The site is static: the assets built by `astro build` (plus Uncharted
-    Waters 2, see scripts/build-uncharted-waters-2.sh). Cache headers are set
-    in public/_headers.
+    The site is static: the assets built by `astro build`. Cache headers are
+    set in public/_headers.
+
+    Paths that start with /uncharted-waters-2 never reach this Worker: the
+    uncharted-waters-2 Worker has a route for them, which takes precedence
+    over the custom domain below. See
+    https://github.com/JohanLi/uncharted-waters-2.
 
     The Worker script only handles videos, which are stored in R2 so that
     Range requests (seeking) work. See worker/index.ts.

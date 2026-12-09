@@ -59,33 +59,6 @@ test.describe('Cache headers', () => {
     await expectCache(js)
   })
 
-  test('Uncharted Waters 2', async ({ page }) => {
-    const js = page.waitForResponse((response) =>
-      response.url().endsWith('.js'),
-    )
-
-    const css = page.waitForResponse((response) =>
-      response.url().endsWith('.css'),
-    )
-
-    const gameData = page.waitForResponse((response) =>
-      response.url().endsWith('.wasm'),
-    )
-
-    const image = page.waitForResponse((response) =>
-      response.headers()['content-type']?.startsWith('image/'),
-    )
-
-    await page.goto('/uncharted-waters-2')
-
-    await Promise.all([
-      expectCache(js),
-      expectCache(css),
-      expectCache(gameData),
-      expectCache(image, { compression: false }),
-    ])
-  })
-
   test('Fingerprint Scanner Simulator', async ({ page, baseURL }) => {
     const js = page.waitForResponse(
       (response) =>
