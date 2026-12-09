@@ -9,7 +9,6 @@ export default defineConfig([
   globalIgnores([
     'dist/',
     '.astro/',
-    '.cache/',
     '.wrangler/',
     'tests/report/',
     'tests/results/',

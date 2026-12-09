@@ -4,8 +4,6 @@
 /dist/
 /.astro/
 /.wrangler/
-# Uncharted Waters 2 is cloned and built here, see scripts/build-uncharted-waters-2.sh
-/.cache/
 .env.prod
 .env.dev
 .env.local
