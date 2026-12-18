@@ -1,5 +1,4 @@
 ---
-import { CLOUDFLARE_WEB_ANALYTICS_TOKEN } from 'astro:env/server'
 import { Font } from 'astro:assets'
 
 import favicon from '../assets/favicon.ico?url'
@@ -26,13 +25,14 @@ const { title, description } = Astro.props
     <div class="flex min-h-screen flex-col">
       <slot />
     </div>
+    {/* Cloudflare Web Analytics. The token is public: it's in the source of every page. */}
     {import.meta.env.PROD && (
       <script
         is:inline
         defer
         src="https://static.cloudflareinsights.com/beacon.min.js"
         data-cf-beacon={JSON.stringify({
-          token: CLOUDFLARE_WEB_ANALYTICS_TOKEN,
+          token: '4c0a73ec2ef2425bb2ff46ecb707d2cb',
         })}
       />
     )}

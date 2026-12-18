@@ -1,7 +1,7 @@
 import mdx from '@astrojs/mdx'
 import preact from '@astrojs/preact'
 import tailwindcss from '@tailwindcss/vite'
-import { defineConfig, envField, fontProviders } from 'astro/config'
+import { defineConfig, fontProviders } from 'astro/config'
 
 export default defineConfig({
   /*
@@ -27,12 +27,4 @@ export default defineConfig({
       fallbacks: ['sans-serif'],
     },
   ],
-  env: {
-    schema: {
-      CLOUDFLARE_WEB_ANALYTICS_TOKEN: envField.string({
-        context: 'server',
-        access: 'public',
-      }),
-    },
-  },
 })
