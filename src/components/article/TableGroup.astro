@@ -1,0 +1,36 @@
+---
+/*
+  Lines up the columns of tables that follow one another. Each table normally
+  sizes its columns to its own content, so two tables in a row rarely match.
+  Inside a TableGroup, every table uses the same column widths instead, e.g.
+
+    <TableGroup widths={['20%', '35%', '45%']}>
+
+    | Attack | Strength | … |
+    | ------ | -------- | - |
+
+    | Defense | Chance to avoid this hit | … |
+    | ------- | ------------------------ | - |
+
+    </TableGroup>
+
+  The blank lines around the tables are needed for MDX to read them as
+  Markdown. Up to four columns.
+ */
+type Props = {
+  widths: string[]
+}
+
+const { widths } = Astro.props
+
+const columnWidths = Object.fromEntries(
+  widths.map((width, index) => [`--column-${index + 1}`, width]),
+)
+---
+
+<div
+  style={columnWidths}
+  class="[&_table]:table-fixed [&_th:nth-child(1)]:w-(--column-1) [&_th:nth-child(2)]:w-(--column-2) [&_th:nth-child(3)]:w-(--column-3) [&_th:nth-child(4)]:w-(--column-4)"
+>
+  <slot />
+</div>

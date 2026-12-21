@@ -1,0 +1,13 @@
+---
+// align comes from the Markdown table's column alignment, e.g. ---:
+type Props = { align?: 'left' | 'center' | 'right'; style?: string }
+
+const { align, style } = Astro.props
+---
+
+<th
+  class="border-b-2 border-gray-300 px-3 py-2 font-semibold"
+  style={style ?? (align ? `text-align: ${align}` : undefined)}
+>
+  <slot />
+</th>
