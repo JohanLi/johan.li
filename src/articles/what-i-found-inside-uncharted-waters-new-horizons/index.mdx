@@ -1,0 +1,224 @@
+---
+title: 'What I Found Inside Uncharted Waters: New Horizons'
+teaser: Why merchant fleets sail along Antarctica, pirates never leave home and the seas grow quiet.
+published: 1797864251
+readingTime: 9
+thumbnail: './thumbnail.png'
+---
+
+import TableGroup from '../../components/article/TableGroup.astro'
+import Image from '../../components/image/Image.astro'
+import Video from '../../components/video/Video.astro'
+import joaoAndRocco from './joao-and-rocco.png'
+import khayrAdDin from './khayr-ad-din-one-light-galley.png'
+import mozambiqueToBanda from './mozambique-to-banda.png'
+import navigationGraph from './navigation-graph.png'
+import ottoStrikes from './otto-strikes-idin-leis.png'
+import seasGrowQuietPoster from './seas-grow-quiet-poster.png'
+import tunisPiratesPoster from './tunis-pirates-poster.png'
+import unusedVendors from './unused-vendors.png'
+
+During the Age of Discovery, ships started spending longer and longer away from port. The deadliest thing out there wasn't storms, shipwrecks or pirates — it was scurvy. After a few months without fresh food, sailors grew weak, their gums swelled and bled, their teeth fell out, and old wounds opened up again. Between the 15th and 18th centuries, it's estimated to have killed two million of them.
+
+It wasn't until the 1930s that scientists pinned down the cause: a lack of vitamin C. Yet centuries earlier, sailors had noticed that citrus fruits cured it. They just couldn't explain why, so the cure didn't catch on everywhere. It was doubted, forgotten and found again, more than once.
+
+As a player of _Uncharted Waters: New Horizons_, I was in much the same position as those sailors. The more I played it, the more patterns I spotted. Some didn't add up, like merchant fleets sailing along Antarctica. Others I learned to count on without knowing why, like the seas growing emptier as the game goes on.
+
+In [my last post](/reverse-engineering-uncharted-waters-new-horizons-with-ai), I wrote about taking the game apart with AI. It felt a bit like discovering vitamin C: things I'd observed for years finally had an explanation. These are my favorites.
+
+## Lisbon to Rio, by way of Antarctica
+
+Exploring takes you to the edges of the map, from discoveries near the North Pole to charting the coast of Antarctica. One thing that always puzzled me was bumping into computer-controlled (NPC) merchant fleets out there.
+
+In fact, a fleet sailing from Lisbon to the Caribbean goes up past Greenland, almost to the top of the map, before turning south. One bound for Rio de Janeiro goes around Africa and along Antarctica instead.
+
+The reason, as I showed in [my first post](/returning-to-the-game-that-started-it-all), is that NPC fleets can only sail along a fixed network of waypoints, and almost none of them are out at sea. The network hugs the coasts, and its few lanes across open water lead to the far north and the far south, but never straight across the Atlantic. Real ships of the time did cross it: Spanish fleets sailed from the Canary Islands straight to the Caribbean, and Portuguese ships bound for India swung far out into the Atlantic, almost to Brazil, before turning toward the Cape of Good Hope.
+
+<Image
+  data={navigationGraph}
+  width={800}
+  zoomData={navigationGraph}
+  alt="The waypoints NPC fleets navigate by: they hug the coasts, with lanes across open water only to the far north and to Antarctica"
+/>
+
+There's also a second, smaller issue: the game's route search mostly ignores the distances between waypoints, so now and then a fleet takes a strange detour, like sailing from Mozambique to Banda in the Spice Islands by way of Antarctica and Australia instead of past India.
+
+<Image
+  data={mozambiqueToBanda}
+  width={800}
+  zoomData={mozambiqueToBanda}
+  alt="A fleet's route from Mozambique to Banda: the game's route in red, via Antarctica and Australia, and the shorter route past India in yellow"
+/>
+
+## Why the seas grow quiet
+
+In [my first post](/returning-to-the-game-that-started-it-all), I promised to dig into why NPC fleets grow scarce as the game goes on.
+
+A new game starts like a freshly shaken snow globe: all 63 fleets at sea, scattered across the world. Once they're home, the ordinary rules keep most of them in port, and the snow settles. After three months, only about 17 are at sea at any time.
+
+<Video
+  sources={[
+    {
+      file: 'seas-grow-quiet.av1.mp4',
+      type: 'video/mp4; codecs="av01.0.08M.08"',
+    },
+    { file: 'seas-grow-quiet.mp4', type: 'video/mp4' },
+  ]}
+  poster={seasGrowQuietPoster}
+  label="All 63 fleets from May 17 to September 1, 1522"
+  caption="All 63 fleets from May 17 to September 1, 1522, going from all at sea to 19 at sea and 44 in port"
+  clip
+/>
+
+Each of the six nations has nine fleets, and so do the Pirates, but only some may be at sea at once:
+
+| Fleet class    | Fleets per nation | At sea at once |
+| -------------- | ----------------: | -------------: |
+| Merchant fleet |                 4 |              2 |
+| Convoy         |                 2 |              1 |
+| Voyaging fleet |                 3 |              1 |
+
+Even the fleets that may sail spend much of their time docked: every port stop lasts one to two weeks.
+
+Defeating fleets makes the seas even quieter. A fleet you defeat is not replaced at once. At the start of each month the game flips a coin on relaunching it, so it can be gone for several months. All that time it still counts as one of its nation's fleets at sea. For example, if you defeat a voyaging fleet, the remaining two fleets of that class will not leave port until the replacement is launched.
+
+## Punching above your weight
+
+Playing as João, I was always surprised by how hard my flagship's cannons hit. After all, he starts at Battle Level 1 and without the Gunnery skill, and both affect damage.
+
+You can recruit mates, and any mate who isn't captaining one of your ships can be made your First Mate, Bookkeeper or Chief Navigator. Early in João's storyline, the game makes Rocco your First Mate.
+
+It turns out your First Mate is more than the guy who tells you how many days your supplies will last. When your flagship fires its cannons, the game borrows the best combat stats from you, your First Mate and your Chief Navigator, Gunnery skill included. Rocco starts at Battle Level 32 with Gunnery, so João's ship fires like a veteran's from day one. Only the flagship gets this boost: your other ships rely on their own captains.
+
+<Image
+  data={joaoAndRocco}
+  width={800}
+  alt="João at Battle Level 1 without Gunnery, beside Rocco at Battle Level 32 with Gunnery"
+  pixelArt
+/>
+
+## Dueling is not rock, paper, scissors
+
+The simplest way to win naval battles is through dueling enemy commodores. With a sword and a set of armor equipped, you take turns attacking with either Thrust, Slash or Strike, and defending with Parry, Block or Dodge. It looks like rock, paper, scissors, and the game's own tips encourage that reading: parry a thrust, block a slash, dodge a strike, and thrust at a blocker.
+
+<Image
+  data={ottoStrikes}
+  width={800}
+  alt="A duel at sea, turn 3: Otto, with a Claymore and Errol's Plate, lands a Strike on Idin Leis"
+  pixelArt
+/>
+
+Yet if you spend enough time dueling, you'll notice that one pattern comes out ahead: Strike, then Parry, over and over. That shouldn't happen. NPC captains block most of the time, so by those same tips you should be thrusting.
+
+But the game never even compares the attacker's move with the defender's. Instead, duels are about tempo: every move affects both this turn and your next. Hit hard now and you're easier to hit next; dodge now and your next attack is weaker.
+
+<TableGroup widths={['20%', '35%', '45%']}>
+
+| Attack | Strength | Your chance to avoid the next hit |
+| ------ | -------- | --------------------------------- |
+| Thrust | 50%      | Highest                           |
+| Slash  | 75%      | Middle                            |
+| Strike | 100%     | Lowest                            |
+
+| Defense | Chance to avoid this hit | Strength of your next attack |
+| ------- | ------------------------ | ---------------------------- |
+| Parry   | Lowest                   | 100%                         |
+| Block   | Middle                   | 75%                          |
+| Dodge   | Highest                  | 50%                          |
+
+</TableGroup>
+
+Strike, then Parry, is the only pair that keeps you at full strength on both turns. What you give up, a better chance of avoiding hits, matters far less than doubling your damage.
+
+Armor has a catch. It softens every hit, but the better the armor, the harder it becomes to avoid a hit at all. Your best chance, a Dodge right after a Thrust, avoids 73% of hits without armor, but only 53% with Plate Mail. It's still worth wearing, though. Over a whole duel, the softening wins: if you play Strike, then Parry, Plate Mail cuts the damage you take by about 30%.
+
+## The pirates who never leave home
+
+The two corsairs, Khayr ad-Din and Idin Leis, are hard to forget. They chase you across the whole map, and their Venetian Galeasses are the most dangerous ships you will meet. They are also the only two of the nine Pirate fleets that roam the seas at all. The other seven are bugged. Wait outside Tunis and you can watch it happen: a Pirate fleet sets sail, goes a few tiles north and immediately returns to port.
+
+<Video
+  sources={[
+    {
+      file: 'tunis-pirates.av1.mp4',
+      type: 'video/mp4; codecs="av01.0.08M.08"',
+    },
+    { file: 'tunis-pirates.mp4', type: 'video/mp4' },
+  ]}
+  poster={tunisPiratesPoster}
+  label="A Pirate fleet leaves Tunis and docks again"
+  caption="A Pirate fleet leaves Tunis, sails a few tiles north, turns around and docks again"
+  clip
+/>
+
+The bug has to do with how the game gives a fleet its next job, such as hunting another nation's fleets or investing in a port. Jobs are only handed out in the nation's capital, so a fleet anywhere else is told to return home first. The game simply trusts home to be the capital, and for every nation's fleets it is. But the Pirates' capital is Algiers, while the bugged fleets call Tunis or a port around the Caribbean home. So they return home, arrive at a port that isn't the capital and are told to return home again, over and over.
+
+And since a fleet sent to a port always sails out to the nearest waypoint first, "returning home" from home becomes a short trip out of port and straight back.
+
+## Ten of a kind
+
+Fleets start the game with six or seven ships of mixed types. When you defeat a fleet, the game eventually rebuilds it. From what I've seen, they always come back with ten ships, often all of one kind: ten Galleons, ten Venetian Galeasses, ten Carracks.
+
+That's strange, because the game does have some variance in what ships NPC captains get. The wealthier the nation, the more ships can be rebuilt. And the wealthier the nation, the better ships its fleets are given. So why haven't I ever seen that variance?
+
+Take Turkey's convoys. When the game refills a defeated one, it rolls a die for every ship:
+
+| Wealth        | Each ship is                                          |
+| ------------- | ----------------------------------------------------- |
+| Under 500     | Light Galley (2 in 3) or Flemish Galleon (1 in 3)     |
+| 500–999       | Flemish Galleon (2 in 3) or Venetian Galeass (1 in 3) |
+| 1,000 or more | Venetian Galeass                                      |
+
+But the wealth it checks isn't Turkey's. It's Portugal's, every time, for every nation and for the Pirates too. And from the very first month, Portugal is rich enough to refill every defeated fleet of every nation with ten ships of the best kind. Portugal starts as the richest nation, and grows more powerful on its own unless you actively do something about it, which I never do. If you did ruin Portugal, every navy in the game would come back smaller and weaker.
+
+Just how small could they get? The game means to relaunch a fleet only once it has at least four or five ships. But that check has a bug of its own: instead of counting the fleet's ten ship slots, it looks at the first slot ten times. Any fleet with a ship in its first slot passes. So if you defeat several fleets in the same month and Portugal is poor enough to run short, a fleet can come back with whatever was left over, even a single ship.
+
+Even Khayr ad-Din, the toughest fleet commander in the game, could return in command of a single Light Galley.
+
+<Image
+  data={khayrAdDin}
+  width={800}
+  alt="Commodore Khayr ad-Din's fleet with a single Light Galley"
+  pixelArt
+/>
+
+## Numbers that wrap around
+
+The game was made for 16-bit PCs, where the programmers had to fit most numbers into a byte or a word. They also had to decide how to read each one: unsigned, counting up from 0, or signed, with half the range for negative numbers. Coming from web development, I never had to think about any of this.
+
+| Size           | Unsigned    | Signed            |
+| -------------- | ----------- | ----------------- |
+| Byte (8 bits)  | 0 to 255    | −128 to 127       |
+| Word (16 bits) | 0 to 65,535 | −32,768 to 32,767 |
+
+Go past either end and the number wraps around, like sailing west off the edge of the world map and coming out in the far east: an unsigned 0 minus 1 becomes 65,535. So the programmers had to pick a big enough size, read it the right way and ideally clamp results to the range they meant.
+
+Usually they got it right. Your Bank account, for example, is signed so it can hold debt, its interest is worked out in 32 bits with room to spare, and the balance is clamped between −1,000,000 and 1,000,000 gold.
+
+But not every calculation got the same care. Here are two examples:
+
+**The two best armors make you untouchable.** Better armor makes a hit harder to avoid, and with Errol's Plate or Crusader Armor, a Parry right after a Strike should leave no chance at all. But the chance drops below 0, and the game reads it as unsigned, which turns it into a huge number. So you avoid every hit, and the pattern that already comes out ahead in duels makes you untouchable too.
+
+**Big ships speed up once they're full.** Load up a Carrack and it gets slower and slower, until you add the 328th unit of cargo. Then it's suddenly as fast as an empty ship again. Every unit on board adds a speed penalty of −100, so 328 units come to −32,800. That's just past the −32,768 a signed word can hold, so it wraps around to a positive number, and the penalty disappears.
+
+Both would have been easy to fix: the first needed a signed comparison, the second a bigger size. But nothing warns you when a number wraps around, so it's no surprise that bugs like these slipped through.
+
+## What got left behind
+
+Some things were clearly planned and then left behind in the game's files.
+
+Shields are one of them. The game has item types for a Shield and a Protector, gives them their own equipment slot next to your sword and armor, and even has a message ready for when you try to use one: "Shield cannot be used here." But no item of either type exists, and duels would ignore one anyway: they only ever read your sword and armor.
+
+Duels were meant to reach further too. As it is, you can only duel an enemy commodore at sea, or in a handful of story scenes. But when you approach a sailor in a Pub or a Lodge, the menus that let you treat, gossip with, meet or hire them each store one more option at the end: Duel. The game shows those menus one item short, and there is no code behind the option.
+
+Three pictures of building vendors are never shown either. They're the same size as the people who greet you in the Pub, the Shipyard and every other building, but no code can draw them. Perhaps they belonged to buildings that were cut, but nothing in the game says which.
+
+<Image
+  data={unusedVendors}
+  width={636}
+  alt="Three unused vendor pictures: a woman in a pink gown, a craftsman at a workbench, and a nobleman in front of a rack of armor"
+  pixelArt
+/>
+
+## From mechanics to design
+
+Knowing how the game works has also changed how I see it. In my next post, I'll look at _Uncharted Waters: New Horizons_ from a game design perspective: how it has aged in the 30 years since, and where it's out of balance. Some of that has already shown up here, like the one pattern that comes out ahead in duels.
